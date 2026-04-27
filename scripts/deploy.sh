@@ -19,14 +19,8 @@ echo "GPU: $GPU_IDS"
 echo "上下文长度: $CONTEXT_LENGTH"
 echo "========================================="
 
-# Step 1: 释放 GPU
-echo "[1/3] 释放 GPU $GPU_IDS 上的占卡任务..."
-bash "$GRABGPU_SCRIPT" kill "$GPU_IDS" || echo "Warning: grabgpu kill 返回非零，继续执行"
-sleep 3
-echo "GPU 已释放"
-
-# Step 2: 启动 SGLang server
-echo "[2/3] 启动 SGLang server..."
+# Step 1: 启动 SGLang server
+echo "[1/2] 启动 SGLang server..."
 mkdir -p "$PROJECT_DIR/logs"
 
 CUDA_VISIBLE_DEVICES=$GPU_IDS nohup "$PROJECT_DIR/.venv/bin/python" -m sglang.launch_server \
@@ -42,8 +36,8 @@ echo "$SERVER_PID" > "$PROJECT_DIR/logs/sglang.pid"
 echo "SGLang server PID: $SERVER_PID"
 echo "日志: $PROJECT_DIR/logs/sglang.log"
 
-# Step 3: 等待服务就绪
-echo "[3/3] 等待服务就绪 (最长 600s)..."
+# Step 2: 等待服务就绪
+echo "[2/2] 等待服务就绪 (最长 600s)..."
 MAX_WAIT=600
 INTERVAL=10
 ELAPSED=0
