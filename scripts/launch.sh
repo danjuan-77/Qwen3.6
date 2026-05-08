@@ -96,7 +96,7 @@ echo "启动 SGLang server..."
 
 PID_FILE="$LOG_DIR/${MODEL_NAME}-server-${TIMESTAMP}.pid"
 
-CUDA_VISIBLE_DEVICES=$GPU_IDS PATH="$PROJECT_DIR/.venv/bin:$PATH" "$PROJECT_DIR/.venv/bin/python" -m sglang.launch_server \
+CUDA_VISIBLE_DEVICES=$GPU_IDS NO_PROXY="*" no_proxy="*" PATH="$PROJECT_DIR/.venv/bin:$PATH" "$PROJECT_DIR/.venv/bin/python" -m sglang.launch_server \
     --model-path "$MODEL_PATH" \
     --served-model-name "$MODEL_NAME" \
     --host 0.0.0.0 \
